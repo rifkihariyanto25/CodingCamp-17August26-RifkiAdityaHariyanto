@@ -1,0 +1,568 @@
+/* ===========================
+   CSS VARIABLES — THEMING
+=========================== */
+:root {
+  --bg: #0f1629;
+  --surface: #1a2540;
+  --card: #1e2d4a;
+  --border: rgba(255, 255, 255, 0.08);
+  --text-primary: #e8f0ff;
+  --text-secondary: #7b8db0;
+  --accent: #00d4aa;
+  --accent-dim: rgba(0, 212, 170, 0.12);
+  --danger: #ff6b6b;
+  --danger-dim: rgba(255, 107, 107, 0.12);
+  --cat-food: #ff7b7b;
+  --cat-transport: #7b9eff;
+  --cat-fun: #ffd07b;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.32);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.25s ease;
+}
+
+[data-theme="light"] {
+  --bg: #eef2ff;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: rgba(0, 0, 0, 0.07);
+  --text-primary: #1a2540;
+  --text-secondary: #5b6b8a;
+  --accent: #009e7f;
+  --accent-dim: rgba(0, 158, 127, 0.1);
+  --danger: #d94f4f;
+  --danger-dim: rgba(217, 79, 79, 0.1);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+/* ===========================
+   RESET & BASE
+=========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition:
+    background var(--transition),
+    color var(--transition);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===========================
+   APP LAYOUT
+=========================== */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 2px;
+}
+
+.app-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.app-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.theme-toggle {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition:
+    transform 0.2s,
+    background var(--transition);
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08) rotate(-15deg);
+}
+
+/* ===========================
+   CARDS
+=========================== */
+.balance-card,
+.chart-card,
+.form-card,
+.list-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition:
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.card-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+/* ===========================
+   BALANCE CARD
+=========================== */
+.balance-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.balance-amount {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -1.5px;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.balance-amount.over-budget {
+  color: var(--danger);
+}
+
+/* Budget input row */
+.budget-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.budget-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.budget-input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  gap: 6px;
+  flex: 1;
+  transition: border-color 0.2s;
+}
+
+.budget-input-wrap:focus-within {
+  border-color: var(--accent);
+}
+
+.budget-prefix {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.budget-input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  width: 100%;
+}
+
+/* Budget progress bar */
+.budget-bar-wrap {
+  margin-top: 12px;
+  height: 5px;
+  background: var(--surface);
+  border-radius: 99px;
+  overflow: hidden;
+  display: none;
+}
+
+.budget-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  width: 0%;
+  transition:
+    width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.3s;
+}
+
+.budget-bar.over {
+  background: var(--danger);
+}
+
+.budget-status {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 7px;
+  min-height: 18px;
+  transition: color 0.2s;
+}
+
+.budget-status.safe {
+  color: var(--accent);
+}
+.budget-status.over {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* ===========================
+   CHART CARD
+=========================== */
+.chart-wrap {
+  position: relative;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+.chart-empty {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+  padding: 28px 0;
+}
+
+/* ===========================
+   FORM CARD
+=========================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    background var(--transition);
+  width: 100%;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+}
+
+input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6' fill='none' stroke='%237B8DB0' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 34px;
+}
+
+.form-error {
+  font-size: 12px;
+  color: var(--danger);
+  min-height: 18px;
+  margin-bottom: 2px;
+}
+
+.btn-add {
+  width: 100%;
+  background: var(--accent);
+  color: #0f1629;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 13px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+
+.btn-add:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.btn-add:active {
+  transform: translateY(0);
+  filter: brightness(0.96);
+}
+
+/* ===========================
+   LIST CARD
+=========================== */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.list-header .card-title {
+  margin-bottom: 0;
+}
+
+.sort-select {
+  font-size: 12px;
+  padding: 6px 30px 6px 10px;
+  width: auto;
+}
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+/* Slim scrollbar */
+.transaction-list::-webkit-scrollbar {
+  width: 4px;
+}
+.transaction-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.transaction-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+
+.list-empty {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+  padding: 28px 0;
+}
+
+/* ===========================
+   TRANSACTION ITEM
+=========================== */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+  animation: slideIn 0.22s ease;
+}
+
+.transaction-item.overspend {
+  border-color: var(--danger);
+  background: var(--danger-dim);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Category dot */
+.cat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cat-dot.Food {
+  background: var(--cat-food);
+}
+.cat-dot.Transport {
+  background: var(--cat-transport);
+}
+.cat-dot.Fun {
+  background: var(--cat-fun);
+}
+
+/* Item info */
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-name {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-cat {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+/* Amount */
+.item-amount {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Overspend badge */
+.overspend-badge {
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--danger-dim);
+  color: var(--danger);
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--danger);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Delete button */
+.btn-delete {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.15s,
+    background 0.15s;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover {
+  color: var(--danger);
+  background: var(--danger-dim);
+}
+
+/* ===========================
+   RESPONSIVE — tablet+
+=========================== */
+@media (min-width: 600px) {
+  .app {
+    max-width: 560px;
+    padding: 28px 24px 48px;
+    gap: 18px;
+  }
+
+  .balance-amount {
+    font-size: 52px;
+  }
+
+  .balance-card,
+  .chart-card,
+  .form-card,
+  .list-card {
+    padding: 24px 28px;
+  }
+}
+
+/* ===========================
+   REDUCED MOTION
+=========================== */
+@media (prefers-reduced-motion: reduce) {
+  .transaction-item {
+    animation: none;
+  }
+  .budget-bar {
+    transition: none;
+  }
+}
